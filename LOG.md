@@ -2,7 +2,7 @@
 
 A chronological record of the work I have completed while building my cybersecurity and enterprise IT homelab. This log records actual configurations, tests, results and troubleshooting. Detailed procedures and screenshots are linked under each phase.
 
-**Last updated:** December 11, 2026
+**Last updated:** December 12, 2026
 
 ## Initial hardware setup - December 2026
 
@@ -261,8 +261,22 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [SSH Hardening](03%20-%20Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
+## December 12, 2026 - Host firewall configuration and testing
+
+- Reviewed Datacenter and node firewall options and confirmed no custom rules were configured, as reported during inspection.
+- Verified the detected management subnet using pve-firewall localnet and retained DHCP on the management laptop.
+- Enabled Datacenter firewall and changed node incoming logging from nolog to info. Retained DROP input, ACCEPT output and existing legacy backend settings.
+- Confirmed pve-firewall status returned enabled/running.
+- Tested TCP 8006 and 22 from the management laptop. Both succeeded.
+- Tested TCP 9999. The connection failed and five matching policy DROP entries confirmed enforcement and logging.
+- Analyzed the log fields and retransmission timing. The events were deliberately generated, not an intrusion.
+- Captured final node and Datacenter settings. Prepared nine redacted screenshots for upload.
+- Retained local key-only SSH access. Public exposure and management subnet isolation remain unverified or pending.
+
+**Documentation:** [Host Firewall Configuration and Testing](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall hardening remains.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. External exposure verification, narrower management restrictions and infrastructure notifications remain pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
