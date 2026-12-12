@@ -64,3 +64,12 @@
 | [60-ssh-host-key-fingerprint.webp](60-ssh-host-key-fingerprint.webp) | Retrieved the server Ed25519 host-key fingerprint |
 | [61-ssh-password-denied.webp](61-ssh-password-denied.webp) | Negative test: password-only authentication rejected |
 | [62-ssh-key-login-success.webp](62-ssh-key-login-success.webp) | Positive test: passphrase-protected key authentication succeeded |
+| [63-datacenter-firewall-before.webp](63-datacenter-firewall-before.webp) | Initial Datacenter settings with global firewall disabled |
+| [64-node-firewall-before.webp](64-node-firewall-before.webp) | Initial node settings with incoming logging disabled |
+| [65-local-network-detection.webp](65-local-network-detection.webp) | Detected local management network, addresses redacted |
+| [66-firewall-enabled-running.webp](66-firewall-enabled-running.webp) | Firewall service status confirms enabled and running |
+| [67-management-connectivity.webp](67-management-connectivity.webp) | Successful TCP connectivity tests for HTTPS and SSH |
+| [68-blocked-port-test.webp](68-blocked-port-test.webp) | Failed TCP connection to unapproved port 9999 |
+| [69-firewall-drop-log.webp](69-firewall-drop-log.webp) | Five matching firewall DROP log entries for the test connection |
+| [70-node-firewall-after.webp](70-node-firewall-after.webp) | Node firewall options after enabling informational incoming logging |
+| [71-datacenter-firewall-after.webp](71-datacenter-firewall-after.webp) | Datacenter firewall enabled with default DROP input and ACCEPT output |

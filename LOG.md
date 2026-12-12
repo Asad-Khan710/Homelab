@@ -270,7 +270,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Tested TCP 8006 and 22 from the management laptop. Both succeeded.
 - Tested TCP 9999. The connection failed and five matching policy DROP entries confirmed enforcement and logging.
 - Analyzed the log fields and retransmission timing. The events were deliberately generated, not an intrusion.
-- Captured final node and Datacenter settings. Prepared nine redacted screenshots for upload.
+- Captured final node and Datacenter settings. Uploaded nine screenshots and embedded them alongside the relevant configuration steps and test results.
 - Retained local key-only SSH access. Public exposure and management subnet isolation remain unverified or pending.
 
 **Documentation:** [Host Firewall Configuration and Testing](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
