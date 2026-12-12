@@ -153,7 +153,7 @@ Five matching SYN packets were logged with the same source port, destination por
 
 Port 22 is widely scanned on internet-facing systems. Changing the SSH port can reduce routine scan noise but does not prevent discovery. We retained the standard port for local maintenance and troubleshooting, and password-only root SSH access was previously rejected. Keeping the service available is a deliberate trade-off. Disabling it entirely would reduce attack surface but remove an independent management path.
 
-The private IPv4 address alone does not verify external isolation. Router port forwards, DMZ or UPnP mappings and IPv6 reachability have not been independently checked. Do not expose management ports publicly. A future management network and source allowlist will reduce access from other household devices. An authenticated VPN would be preferable to direct public SSH if remote access is needed.
+The private IPv4 address alone does not verify external isolation. A subsequent [router exposure assessment](Router-Exposure-Assessment.md) found no visible manual port forwarding rules, DMZ disabled, UPnP enabled and only a link-local IPv6 address on the management bridge. Dynamic mappings and external reachability remain independently unverified. Do not expose management ports publicly. A future management network and source allowlist will reduce access from other household devices. An authenticated VPN would be preferable to direct public SSH if remote access is needed.
 
 ## 8. Recovery and next steps
 

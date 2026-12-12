@@ -275,8 +275,17 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Host Firewall Configuration and Testing](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
 
+## December 12, 2026 - Router exposure assessment
+
+- Inspected the shared router without changing its configuration. No manual port forwarding rules were visible, DMZ was disabled and UPnP was enabled.
+- No dedicated IPv6 firewall option was visible.
+- Ran `ip -6 -br addr` and `ip -6 route` on Proxmox. Confirmed the redacted bridge address had a fe80 link-local prefix, with no global IPv6 address or default IPv6 route observed.
+- Retained local SSH access and recorded the limits of the assessment. Active UPnP mappings and external reachability were not independently tested.
+
+**Documentation:** [Router Exposure Assessment](03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. External exposure verification, narrower management restrictions and infrastructure notifications remain pending.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. Read-only router and IPv6 assessment completed. Independent external reachability verification, narrower management restrictions and infrastructure notifications remain pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
