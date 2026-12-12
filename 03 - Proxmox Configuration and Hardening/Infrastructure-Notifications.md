@@ -88,7 +88,7 @@ Future infrastructure monitoring can include Uptime Kuma for availability checks
 
 ## Screenshot notes
 
-Seven captures of the notification setup are prepared for upload. The account address and masked credential field have been covered in the public copies. Screenshots will be embedded next to the relevant configuration steps after upload.
+Five selected captures are prepared for upload, covering the initial notification settings, SMTP configuration, received test email, matcher target selection and saved configuration. The account address and credential field are covered in the public copies. Additional screenshots that repeat the written instructions are omitted. The selected images will be embedded next to the relevant steps after upload.
 
 ## References
 

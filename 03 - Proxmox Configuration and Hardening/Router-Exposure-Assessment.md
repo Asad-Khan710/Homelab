@@ -52,6 +52,4 @@ No manual forwarding rules, enabled DMZ or global host IPv6 address were observe
 
 Dedicated management network isolation, infrastructure notifications and centralized security monitoring remain planned.
 
-## Screenshot notes
-
-Router settings and redacted host IPv6 output were captured during the assessment. Images will be embedded beside the relevant steps when uploaded to the repository.
+Router screenshots are omitted because the recorded observations and command output summary are sufficient for this read-only assessment.
