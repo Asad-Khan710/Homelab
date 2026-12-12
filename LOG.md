@@ -284,8 +284,19 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Router Exposure Assessment](03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
 
+## December 12, 2026 - Infrastructure notifications
+
+- Inspected the built-in Sendmail target and default matcher. The test email was not received despite the configured recipient.
+- Configured an authenticated Gmail SMTP target using a dedicated app password and TLS on TCP 465.
+- Received the SMTP target test message in the Gmail inbox.
+- Modified default-matcher to select gmail-alerts rather than mail-to-root. Retained Always match, kept the matcher enabled and updated its comment.
+- Verified the saved notification configuration. Real infrastructure event delivery remains pending until a guest backup can be tested.
+- Prepared redacted router assessment and notification screenshots for upload.
+
+**Documentation:** [Infrastructure Notifications](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. Read-only router and IPv6 assessment completed. Independent external reachability verification, narrower management restrictions and infrastructure notifications remain pending.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. Read-only router and IPv6 assessment completed. Independent external reachability verification and narrower management restrictions remain pending. Gmail SMTP test delivery verified and notification matcher saved. Actual event-based delivery remains pending.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.
