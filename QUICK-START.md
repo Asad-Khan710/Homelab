@@ -2,7 +2,7 @@
 
 A practical setup guide based on my standalone Proxmox VE 9.3.1 homelab. Follow sections 1-5 for a working host, then choose the relevant security and management improvements in section 6.
 
-For screenshots, command explanations, alternatives and troubleshooting, see the [detailed documentation](03%20-%20Proxmox%20Configuration%20and%20Hardening/) or [main README](README.md). Settings below are examples, not universal requirements.
+For screenshots, command explanations, alternatives and troubleshooting, see the [detailed documentation](03%20-%20Proxmox%20Configuration%20and%20Hardening/) or [main README](README.md). Settings below are examples, not universal requirements. Expand the screenshot sections to see the relevant fields highlighted in red.
 
 ## 1. Prepare hardware and BIOS
 
@@ -35,6 +35,14 @@ Get-FileHash "C:\path\to\proxmox-ve.iso" -Algorithm SHA256
 ```
 
 3. Open [Rufus](https://rufus.ie/), select the correct USB drive and the ISO, then start writing. Use DD mode if requested. This erases the USB.
+
+   <details>
+   <summary>Rufus - USB device and ISO selection</summary>
+
+   ![Rufus - USB device and ISO selection](quick-start-images/01-rufus-selection.webp)
+
+   </details>
+
 4. Restart the server, open the one-time boot menu (F12 on the Dell), select the UEFI USB and choose Install Proxmox VE (Graphical).
 
 [Installer media instructions](02%20-%20Proxmox%20Installation/Installation-Media.md)
@@ -43,8 +51,24 @@ Get-FileHash "C:\path\to\proxmox-ve.iso" -Algorithm SHA256
 
 1. Accept the license and select the correct destination disk.
 2. Choose a filesystem and storage allocation. ext4 with LVM-thin is a straightforward single-disk option.
+
+   <details>
+   <summary>Installer - storage allocation options</summary>
+
+   ![Installer - storage allocation options](quick-start-images/02-storage-options.webp)
+
+   </details>
+
 3. Set your country, time zone, keyboard layout, strong root password and administrator email.
 4. Configure the wired management interface, hostname, IP address, prefix, gateway and DNS.
+
+   <details>
+   <summary>Installer - management network fields (private values redacted)</summary>
+
+   ![Installer - management network fields (private values redacted)](quick-start-images/03-management-network.webp)
+
+   </details>
+
 
 Example settings only (replace these with values appropriate for your network):
 
@@ -99,6 +123,14 @@ On a non-subscribed standalone lab without Ceph:
 1. Open Node > Updates > Repositories.
 2. Disable the PVE Enterprise and Ceph Enterprise entries if enabled.
 3. Add the official PVE No-Subscription repository. Keep Debian base, updates and security repositories enabled.
+
+   <details>
+   <summary>Proxmox - repository configuration</summary>
+
+   ![Proxmox - repository configuration](quick-start-images/04-repositories.webp)
+
+   </details>
+
 4. Refresh and review updates in the GUI, or use the shell:
 
 ```bash
@@ -206,7 +238,23 @@ For the legacy firewall backend used in this lab:
 1. Check the existing rules at Datacenter and node level. Run `pve-firewall localnet` to confirm the intended management subnet.
 2. Keep local console recovery available. Prepare explicit management allowances where required before enabling the firewall.
 3. Node > Firewall > Options: Firewall Yes and log_level_in info.
+
+   <details>
+   <summary>Node firewall - enable and incoming logging</summary>
+
+   ![Node firewall - enable and incoming logging](quick-start-images/05-node-firewall.webp)
+
+   </details>
+
 4. Datacenter > Firewall > Options: Firewall Yes, Input Policy DROP, Output Policy ACCEPT.
+
+   <details>
+   <summary>Datacenter firewall - activation and default policies</summary>
+
+   ![Datacenter firewall - activation and default policies](quick-start-images/06-datacenter-firewall.webp)
+
+   </details>
+
 5. Run `pve-firewall status` and test new HTTPS and SSH connections.
 
 Proxmox has built-in management exceptions. This setup alone does not isolate the management interface from the household LAN. Restrict management sources when appropriate and test any new policy.
@@ -250,7 +298,23 @@ Datacenter > Notifications > Add > SMTP. For an eligible Gmail account with 2-St
 | Password | Generated app password |
 | Recipient | root@pam with the intended email configured, or your chosen recipient |
 
+<details>
+<summary>Gmail SMTP configuration (private fields redacted)</summary>
+
+![Gmail SMTP configuration (private fields redacted)](quick-start-images/07-gmail-smtp.webp)
+
+</details>
+
+
 Save, select the endpoint and click Test. Confirm the message arrives. Modify default-matcher to select the new target instead of mail-to-root, keeping Always match initially. Test a real supported event later, such as a normal guest backup notification.
+
+<details>
+<summary>Notification matcher - select Gmail SMTP target</summary>
+
+![Notification matcher - select Gmail SMTP target](quick-start-images/08-notification-matcher.webp)
+
+</details>
+
 
 [Notification setup and screenshots](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
 
