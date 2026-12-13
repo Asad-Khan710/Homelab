@@ -44,10 +44,6 @@ The real transaction matched the simulation: 43 upgrades, one new signed kernel 
 
 The final output showed package configuration, trigger processing and generation of `/boot/initrd.img-7.0.14-33-pve`. The full installation log was not captured, so the exit status and follow-up checks were used to validate the result.
 
-![Actual transaction review before approval](screenshots/21-dist-upgrade-review.webp)
-
-*Actual transaction review before approval.*
-
 ![Upgrade completion and kernel boot image generation](screenshots/22-dist-upgrade-completion.webp)
 
 *Upgrade completion and kernel boot image generation.*
@@ -63,31 +59,11 @@ The final output showed package configuration, trigger processing and generation
 
 These checks do not install or remove packages. Together they provide evidence of a successful package transaction, not a comprehensive security audit.
 
-![Successful upgrade exit status](screenshots/23-upgrade-exit-status.webp)
-
-*Successful upgrade exit status.*
-
-![Package installation audit](screenshots/24-dpkg-audit.webp)
-
-*Package installation audit.*
-
-![Package dependency check](screenshots/25-apt-check.webp)
-
-*Package dependency check.*
-
-![Remaining upgrades check](screenshots/26-upgradable-packages.webp)
-
-*Remaining upgrades check.*
-
 ## 4. Bootloader observation
 
 The kernel hook reported that /etc/kernel/proxmox-boot-uuids was absent and skipped ESP synchronization. `proxmox-boot-tool status` (Proxmox Boot Tool, status report) confirmed the absent file. This does not by itself establish a bootloader fault.
 
 `efibootmgr -v` was attempted but the capture was incomplete, while `efibootmgr` (EFI Boot Manager, default boot-entry report) showed BootCurrent 0002, BootOrder 0002,0000 and the Proxmox signed shim path. The Windows Boot Manager entry remains in firmware but does not establish that Windows is still installed. No EFI entry or bootloader configuration was modified. Device identifiers are redacted in the public evidence.
-
-![ESP synchronization configuration investigation](screenshots/27-proxmox-boot-tool-status.webp)
-
-*ESP synchronization configuration investigation.*
 
 ![EFI boot entry verification, identifiers redacted](screenshots/28-efi-boot-entries.webp)
 
@@ -110,10 +86,6 @@ These are read-only checks. The system upgrade and new kernel activation passed,
 ![Updated kernel, Secure Boot and service status, unresolved finding omitted](screenshots/29-post-reboot-validation.webp)
 
 *Updated kernel, Secure Boot and service status, unresolved finding omitted.*
-
-## Screenshot notes
-
-Ten captures uploaded and indexed, covering simulation, transaction approval, completion, exit status, package audits, boot inspection and post-reboot checks. EFI device identifiers and the unresolved CPU finding are redacted. The incomplete verbose EFI capture was omitted in favor of the complete boot-entry capture.
 
 ## References
 

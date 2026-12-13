@@ -53,10 +53,6 @@ Append the complete single-line output of Get-Content on a new line. Save with C
 
 *Initial key generation failed because the destination directory did not exist.*
 
-![Created the missing Windows .ssh directory](screenshots/59-ssh-directory-created.webp)
-
-*Created the missing Windows .ssh directory.*
-
 ## 3. Verify host identity and establish access
 
 ```bash
@@ -64,10 +60,6 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
 -l displays the fingerprint and -f selects the existing server public key. The SHA-256 fingerprint was retrieved through the Proxmox shell before first connection. The operator was instructed to compare it exactly before accepting the host, but a separate matching client fingerprint capture was not supplied.
-
-![Retrieved the server Ed25519 host-key fingerprint](screenshots/60-ssh-host-key-fingerprint.webp)
-
-*Retrieved the server Ed25519 host-key fingerprint.*
 
 ```powershell
 ssh -i "$env:USERPROFILE\.ssh\id_ed25519_homelab" -o HostKeyAlgorithms=ssh-ed25519 root@<management-hostname>
@@ -146,15 +138,11 @@ The negative test disables client public-key authentication and requests passwor
 - Did not change port 22: a nonstandard port is not an authentication control.
 - SSH keys authenticate key possession, not a particular laptop. A stolen, unlocked private key or compromised client remains a risk. Keep the key protected and revoke it if lost.
 - Web login passwords, TOTP and physical console authentication are not changed by these SSH settings.
-- Firewall network restrictions are next, and no firewall changes are claimed. Future isolated lab networks and guest firewall policies remain separate.
+- The [host firewall](Host-Firewall.md) was subsequently enabled and tested. Dedicated network isolation remains pending.
 
 ## 7. Recovery and ongoing review
 
 If a configuration error prevents a fresh login, use the retained web shell or physical console to edit or remove only the dedicated drop-in, validate with sshd -t and reload SSH. Re-test access before closing the recovery session. Do not restore password authentication indefinitely as a workaround. If the client key is lost or compromised, generate a replacement on a trusted client, authorize and test it, then remove the affected public key from authorized_keys without disturbing other entries. These recovery steps are reference procedures, not actions performed during this build.
-
-## Screenshot notes
-
-Six screenshot files are present in the repository. Separate configuration-validation and reload output is not captured. Hostname placeholders in the commands must be replaced with the actual local hostname when reproducing the steps.
 
 ## References
 

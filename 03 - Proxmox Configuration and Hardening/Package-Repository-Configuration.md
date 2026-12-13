@@ -17,10 +17,6 @@ TASK ERROR: command 'apt-get update' failed: received interrupt
 
 The process was interrupted. The source of the interrupt was not established, so this task alone does not prove a repository authorization error. Earlier [network verification](Network-Verification.md) established local and external IPv4 reachability and hostname resolution.
 
-![Original interrupted update task](screenshots/15-update-interrupted.webp)
-
-*Original interrupted update task.*
-
 ## 2. Reproduce the failure
 
 ```bash
@@ -64,10 +60,6 @@ The node's Updates > Repositories panel showed the two enterprise sources enable
 | proxmox.sources | PVE No-Subscription | Not present |
 
 All files are under /etc/apt/sources.list.d/. The .sources format uses Deb822 stanzas. Types indicates binary packages (deb), URIs identifies servers, Suites selects releases, Components selects package categories, and Signed-By identifies the trusted keyring.
-
-![Original repository configuration](screenshots/17-repositories-before.webp)
-
-*Original repository configuration.*
 
 ## 4. Decisions and alternatives
 
@@ -136,13 +128,7 @@ Observed 484 kB fetched in 1 second at 730 kB/s. The command displayed Reading p
 
 *Successful package index refresh.*
 
-## 7. Next action
-
-Review the proposed package upgrade before applying it, then validate installed versions, reboot requirements, CPU microcode and kernel mitigation status. Do not treat a successful index refresh as proof that the host is patched.
-
-## Screenshot notes
-
-Five screenshots uploaded and indexed. Public repository server addresses are not private host addresses.
+The subsequent upgrade and reboot checks are in [System Updates](System-Updates.md).
 
 ## References
 

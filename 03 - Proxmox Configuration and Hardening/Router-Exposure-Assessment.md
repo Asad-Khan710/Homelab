@@ -40,7 +40,7 @@ The ip utility displays network configuration. The -6 option selects IPv6, -br r
 | No global IPv6 address observed | No direct globally routable IPv6 address identified |
 | No IPv6 default route displayed | No normal default IPv6 path observed |
 
-The complete bridge address was deliberately removed from the screenshot for privacy. I confirmed that it starts with fe80. Link-local addresses are limited to their local link and cannot be forwarded by routers to the public internet. The presence of such an address is normal and does not justify disabling IPv6.
+I confirmed that the bridge address starts with fe80. The full address is omitted for privacy. Link-local addresses are limited to their local link and cannot be forwarded by routers to the public internet. The presence of such an address is normal and does not justify disabling IPv6.
 
 The route output is a snapshot of the displayed routing table. It does not verify the router's IPv6 filtering configuration or every possible route or tunnel.
 
@@ -50,6 +50,4 @@ Retain standard TCP 22 for key-based SSH management and TCP 8006 for HTTPS on th
 
 No manual forwarding rules, enabled DMZ or global host IPv6 address were observed. This reduces concern about obvious direct exposure but does not establish that the services are unreachable externally. UPnP mapping enumeration, independent external reachability testing and router IPv6 firewall verification remain outstanding. Other household devices can still reach the local management services under the current management exceptions.
 
-Dedicated management network isolation, infrastructure notifications and centralized security monitoring remain planned.
-
-Router screenshots are omitted because the recorded observations and command output summary are sufficient for this read-only assessment.
+Dedicated management network isolation and centralized security monitoring remain planned.

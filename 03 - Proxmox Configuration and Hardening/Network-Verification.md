@@ -30,7 +30,7 @@ The bridge IPv4 address matches the installation configuration. The link-local I
 
 **Alternative:** `ip addr show` provides more detailed address information, while `ip -br link` summarizes link states. Neither alternative has been executed as part of this check.
 
-**Evidence:** See the screenshot below and the evidence section. Actual management addresses are omitted from public documentation.
+Actual management addresses are omitted from public documentation.
 
 ![Interface states and addresses](screenshots/07-ip-brief-address.webp)
 
@@ -116,10 +116,6 @@ ip route
 
 **Result:** Expected default and connected routes present. Routing-table presence alone does not prove external connectivity.
 
-![IPv4 routing table](screenshots/10-ip-route.webp)
-
-*IPv4 routing table.*
-
 ## 5. DNS resolver configuration
 
 ```bash
@@ -132,10 +128,6 @@ cat /etc/resolv.conf
 **Impact:** Read-only.
 
 The `search` directive contains the internal search suffix under home.arpa (full suffix withheld), and `nameserver` points to the home router. The home.arpa namespace is reserved for residential networks (RFC 8375), while .local is used by multicast DNS, and arbitrary public or unofficial suffixes may introduce conflicts. A search suffix does not create a DNS record. Retain router DNS for initial simplicity, with dedicated internal DNS as a future option.
-
-![DNS resolver configuration](screenshots/11-resolv-conf.webp)
-
-*DNS resolver configuration.*
 
 ## 6. Gateway reachability
 
@@ -158,10 +150,6 @@ The placeholder replaces the actual private gateway address in the executed comm
 | RTT min / avg / max / mdev | 0.560 / 1.347 / 1.973 / 0.589 ms |
 
 `icmp_seq` identifies echo requests, TTL is the remaining time to live, `time` is round-trip time, and mdev is the reported RTT standard deviation. **Result:** Passed. Short sample, not a performance benchmark.
-
-![Gateway reachability](screenshots/12-gateway-ping.webp)
-
-*Gateway reachability.*
 
 ## 7. External IPv4 reachability
 
@@ -221,14 +209,9 @@ flowchart TD
 
 ## Conclusion and next checks
 
-Initial network verification passed without changing settings. At this checkpoint, ICMP and hostname tests did not establish repository HTTP/HTTPS access. Subsequent testing confirmed HTTP 401 errors on the subscription-only sources, so the repository configuration was corrected and index refresh passed. See [Package Repository Configuration](Package-Repository-Configuration.md). The unused nic1 stanza remains an open observation, not a confirmed fault. Network isolation and firewall hardening are future tasks.
-
-## Screenshot notes
-
-Eight command screenshots uploaded. Private IPv4, link-local IPv6 and internal DNS suffix are redacted. Public test destinations remain visible.
+Initial network verification passed without changing settings. At this checkpoint, ICMP and hostname tests did not establish repository HTTP/HTTPS access. Subsequent testing confirmed HTTP 401 errors on the subscription-only sources, so the repository configuration was corrected and index refresh passed. See [Package Repository Configuration](Package-Repository-Configuration.md). The unused nic1 stanza remains an open observation, not a confirmed fault. Host firewall hardening was subsequently completed. See [Host Firewall](Host-Firewall.md). Network isolation remains the next phase.
 
 ## References
 
 - Local manual pages: `man ip`, `man bridge`, `man interfaces`, `man resolv.conf`, `man ping`, `man getent`.
 - [RFC 8375 - home.arpa](https://www.rfc-editor.org/rfc/rfc8375.html).
-

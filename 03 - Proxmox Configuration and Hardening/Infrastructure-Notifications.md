@@ -9,10 +9,6 @@ The goal is to receive infrastructure notifications without manually checking th
 
 In Datacenter > Notifications, the built-in enabled mail-to-root target used Sendmail and the enabled default-matcher routed notifications to it. I selected mail-to-root, clicked Test and checked the configured root account email. The message was not received even though the email address was confirmed in Proxmox.
 
-![Initial built-in Sendmail target and default notification matcher](screenshots/72-notification-baseline.webp)
-
-*Initial built-in Sendmail target and default notification matcher.*
-
 Sendmail relies on the local mail transfer agent, typically Postfix. An address alone does not establish working mail delivery. The exact reason for the missing test email was not diagnosed, so no specific mail server or network failure is claimed.
 
 ## 2. Select authenticated SMTP
@@ -57,7 +53,7 @@ Select gmail-alerts under Notification Targets and click Test. The Gmail inbox r
 
 *SMTP test notification successfully received in Gmail.*
 
-The original Sendmail endpoint was retained rather than deleted. Its earlier delivery issue remains undiagnosed.
+The original Sendmail endpoint was retained.
 
 ## 5. Route infrastructure events
 
@@ -105,10 +101,6 @@ For now, all supported notifications are useful for learning. As the lab grows, 
 Proxmox notifications are a delivery mechanism for supported infrastructure events, not an intrusion detection system. Firewall DROP logs and suspicious SSH activity require separate detection and integration.
 
 Future infrastructure monitoring can include Uptime Kuma for availability checks, Prometheus and Grafana for metrics, and ntfy or Gotify for push notifications. Wazuh and Snort or Suricata will be considered for separate security projects. These are planned, not installed. Monitoring hosted only on the Dell cannot reliably notify us if the entire Dell loses power or network access, so an independent monitor or external heartbeat service is a future consideration.
-
-## Screenshot notes
-
-Five selected captures are embedded beside the relevant steps. The account address and credential field were redacted in the prepared public copies. Redundant captures are omitted. See the [screenshot index](screenshots/README.md) for the inventory.
 
 ## References
 

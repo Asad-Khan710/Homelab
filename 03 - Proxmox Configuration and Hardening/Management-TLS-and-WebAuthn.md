@@ -59,10 +59,6 @@ CertUtil is the Windows certificate utility. -decode converts Base64 PEM to bina
 
 Trusting a root CA extends beyond the specific node certificate: certificates signed by the trusted CA may be accepted subject to application validation rules. Its private signing key must be protected. The public certificate can be shared but its authenticity must be established before importing. Temporary public certificate copies are not private keys and can be removed after import.
 
-![Certificate conversion destination already exists](screenshots/49-certificate-conversion-error.webp)
-
-*Certificate conversion destination already exists.*
-
 ## 4. TLS troubleshooting and validation
 
 The first browser visit still showed a warning. A CA certificate and a leaf server certificate are distinct, so different fingerprints and issue dates alone do not indicate a mismatch.
@@ -116,17 +112,9 @@ Registration returned a generic error and later SecurityError: This is an invali
 
 **Decision:** Defer WebAuthn rather than disrupt workstation sign-in or organizational access. No successful enrollment or WebAuthn login is claimed. TOTP remains the working second factor, with recovery keys enrolled for the privileged accounts. No TPM clearing, registry modifications or organizational-account removal was performed. The final Windows Hello-only sign-in toggle state was not reported.
 
-![Initial WebAuthn registration error](screenshots/54-webauthn-registration-error.webp)
-
-*Initial WebAuthn registration error.*
-
 ![WebAuthn invalid-domain error](screenshots/55-webauthn-domain-error.webp)
 
 *WebAuthn invalid-domain error.*
-
-![Windows Hello PIN unavailable](screenshots/56-windows-hello-unavailable.webp)
-
-*Windows Hello PIN unavailable.*
 
 ## 6. Alternatives and ongoing maintenance
 
@@ -134,11 +122,7 @@ Registration returned a generic error and later SecurityError: This is an invali
 - Public ACME certificates are not appropriate for the private home.arpa name, but a separate private CA or owned public domain could be considered if requirements change.
 - Do not ignore certificate warnings, use curl -k as a solution, or disable revocation checks globally.
 - Revisit WebAuthn with a working compatible authenticator, making sure to verify origin and RP ID and preserve TOTP and recovery access.
-- Restrict management access using SSH and firewall controls next.
-
-## Screenshot notes
-
-Eleven sanitized captures (46–56) uploaded and indexed. Personal account screenshots are excluded. Browser secure status and fingerprint matching were reported by the operator, but no corresponding screenshot was provided.
+- See [SSH Hardening](SSH-Hardening.md) and [Host Firewall](Host-Firewall.md) for the later management controls.
 
 ## References
 

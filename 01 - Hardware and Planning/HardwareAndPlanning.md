@@ -9,10 +9,10 @@ I am building a dedicated cybersecurity and IT infrastructure homelab to gain ha
 | Component | Specification |
 |---|---|
 | System | Dell OptiPlex 7070 Micro |
-| Processor | Intel Core i7 |
+| Processor | Intel Core i7-9700T |
 | Memory | 16 GB DDR4 |
 | Storage | Samsung MZALQ512HBLU-00BL2 NVMe SSD, 512 GB (476.94 GiB) |
-| Hypervisor | Proxmox VE 9.3 |
+| Hypervisor | Proxmox VE 9.3.1 |
 | Future memory upgrade | 32 GB if needed |
 
 ## Physical connectivity
@@ -38,12 +38,4 @@ Before replacing the existing Windows installation, I performed hardware checks 
 
 I plan to start with 16 GB of memory and upgrade only when resource usage requires it. The lab will use wired Ethernet for management. Intentionally vulnerable systems will be isolated from my personal network before security testing begins. In the future, I plan to add nodes to explore clustering, migration and infrastructure resilience.
 
-## Project status
-
-- Hardware acquisition: complete.
-- Hardware diagnostics: passed.
-- BIOS settings: photographed and UEFI installer boot verified.
-- Proxmox installation: completed and local console boot observed.
-- Network isolation: planned.
-
-See [BIOS Configuration](BIOS-Configuration.md) for the firmware settings and photographic evidence.
+See [BIOS Configuration](BIOS-Configuration.md) for firmware settings and troubleshooting.

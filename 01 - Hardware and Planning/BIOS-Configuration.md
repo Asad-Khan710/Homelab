@@ -1,4 +1,4 @@
-# BIOS Configuration – Dell OptiPlex 7070 Micro
+# BIOS Configuration - Dell OptiPlex 7070 Micro
 
 **Date:** December 9, 2026  
 **Phase:** Hardware preparation / pre-installation  
@@ -14,139 +14,49 @@ I restarted the OptiPlex and entered the BIOS using **F2** during startup. I rev
 
 ## Configuration summary
 
-| Setting | Observed value |
-|---|---|
-| VT for Direct I/O | Enabled |
-| Intel Virtualization Technology | Enabled |
-| Block Sleep | Enabled |
-| Wake on LAN/WLAN | LAN Only |
-| Deep Sleep Control | Disabled |
-| AC Recovery | Last Power State |
-| Intel SGX | Disabled |
-| TPM 2.0 Security | Enabled, with TPM On checked |
-| Secure Boot | Enabled |
-| Integrated NIC | Enabled, with UEFI Network Stack enabled |
-| SATA Operation | AHCI |
+| Setting | Observed value | Why it matters |
+| --- | --- | --- |
+| VT-d | Enabled | Supports IOMMU device assignment. Passthrough remains untested. |
+| VT-x | Enabled | Hardware-assisted CPU virtualization for KVM. |
+| Block Sleep | Enabled | Prevents supported sleep modes from interrupting services. |
+| Wake on LAN/WLAN | LAN Only | Supports wired remote startup, not yet tested. |
+| Deep Sleep Control | Disabled | Retains remote wake capability at the expense of standby power. |
+| AC Recovery | Last Power State | Returns to previous power state after AC loss. |
+| Intel SGX | Disabled | Not required by planned workloads. |
+| TPM 2.0 | Enabled, TPM On checked | Retains platform security capabilities. TPM Clear was not selected. |
+| Secure Boot | Enabled | Verifies firmware boot signatures. |
+| Integrated NIC | Enabled, UEFI Network Stack enabled | Changed from Enabled w/PXE to Enabled. |
+| SATA Operation | AHCI | Uses AHCI rather than firmware RAID mode. |
 
-## Configuration details and photographic evidence
-
-### 1. VT for Direct I/O (VT-d)
-
-**Configuration:** Enabled
-
-Supports IOMMU device assignment. Device passthrough has not yet been tested.
+## Key firmware evidence
 
 ![VT for Direct I/O (VT-d) BIOS setting: Enabled](screenshots/01-vt-d.webp)
 
 *Figure 1: VT for Direct I/O (VT-d) - Enabled.*
 
-### 2. Intel Virtualization Technology (VT-x)
-
-**Configuration:** Enabled
-
-Provides hardware-assisted CPU virtualization for KVM virtual machines.
-
 ![Intel Virtualization Technology (VT-x) BIOS setting: Enabled](screenshots/02-vt-x.webp)
 
 *Figure 2: Intel Virtualization Technology (VT-x) - Enabled.*
-
-### 3. Block Sleep
-
-**Configuration:** Enabled
-
-Prevents the supported system sleep mode from interrupting running services.
-
-![Block Sleep BIOS setting: Enabled](screenshots/03-block-sleep.webp)
-
-*Figure 3: Block Sleep - Enabled.*
-
-### 4. Wake on LAN/WLAN
-
-**Configuration:** LAN Only
-
-Allows remote startup over wired Ethernet. This functionality will be tested later.
 
 ![Wake on LAN/WLAN BIOS setting: LAN Only](screenshots/04-wake-on-lan.webp)
 
 *Figure 4: Wake on LAN/WLAN - LAN Only.*
 
-### 5. Deep Sleep Control
-
-**Configuration:** Disabled
-
-Retains remote wake capability while the system is shut down, at the expense of some standby power.
-
-![Deep Sleep Control BIOS setting: Disabled](screenshots/05-deep-sleep.webp)
-
-*Figure 5: Deep Sleep Control - Disabled.*
-
-### 6. AC Recovery
-
-**Configuration:** Last Power State
-
-Returns the machine to its previous power state after an AC power interruption.
-
 ![AC Recovery BIOS setting: Last Power State](screenshots/06-ac-recovery.webp)
 
 *Figure 6: AC Recovery - Last Power State.*
-
-### 7. Intel SGX
-
-**Configuration:** Disabled
-
-The planned workloads do not require SGX enclaves.
-
-![Intel SGX BIOS setting: Disabled](screenshots/07-intel-sgx.webp)
-
-*Figure 7: Intel SGX - Disabled.*
-
-### 8. TPM 2.0 Security
-
-**Configuration:** Enabled, with TPM On checked
-
-Keeps platform security capabilities available. The TPM Clear option was not selected.
 
 ![TPM 2.0 Security BIOS setting: Enabled, with TPM On checked](screenshots/08-tpm-security.webp)
 
 *Figure 8: TPM 2.0 Security - Enabled, with TPM On checked.*
 
-### 9. Secure Boot
-
-**Configuration:** Enabled
-
-Retains firmware boot signature verification.
-
 ![Secure Boot BIOS setting: Enabled](screenshots/09-secure-boot.webp)
 
 *Figure 9: Secure Boot - Enabled.*
 
-### 10. Integrated NIC
-
-**Configuration:** Enabled, with UEFI Network Stack enabled
-
-Enables wired networking without PXE boot. I changed the original Enabled w/PXE selection to Enabled. The UEFI Network Stack remains checked.
-
-![Integrated NIC BIOS setting: Enabled, with UEFI Network Stack enabled](screenshots/10-integrated-nic.webp)
-
-*Figure 10: Integrated NIC - Enabled, with UEFI Network Stack enabled.*
-
-### 11. SATA Operation
-
-**Configuration:** AHCI
-
-Configures the SATA controller in AHCI mode rather than firmware RAID mode.
-
-![SATA Operation BIOS setting: AHCI](screenshots/11-sata-operation.webp)
-
-*Figure 11: SATA Operation - AHCI.*
-
-## Network isolation
-
-Ethernet will be used for remote management. Network isolation is a separate task that still needs to be implemented and tested before deploying vulnerable virtual machines.
-
 ## Validation and next steps
 
-Dell hardware diagnostics passed according to my initial testing. UEFI USB boot with Secure Boot enabled was confirmed, followed by installation and the first local Proxmox console boot. Runtime firmware and device capabilities will be checked during post-installation validation.
+Dell hardware diagnostics passed according to my initial testing. UEFI USB boot with Secure Boot enabled was confirmed, followed by installation and the first local Proxmox console boot. Runtime CPU and Secure Boot verification is recorded in [Host System Baseline](../03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md).
 
 ## Troubleshooting: Windows startup recovery
 
@@ -154,14 +64,10 @@ After configuring the BIOS and restarting the OptiPlex, the existing Windows ins
 
 A possible cause is a mismatch between the AHCI storage controller setting and the storage driver configuration of the existing Windows installation, if Windows was originally installed in RAID mode. The previous storage mode has not been confirmed, so this remains a suspected cause rather than a verified diagnosis. Dell hardware diagnostics had previously passed.
 
-Since I intend to replace Windows with Proxmox VE, I plan to retain AHCI and proceed with a fresh installation once any required data has been backed up. Repairing the existing Windows installation is not necessary for this project.
+Because Windows was being replaced, I retained AHCI and proceeded with the planned Proxmox installation. Windows repair was not required.
 
 ![Windows startup recovery screen after BIOS configuration](screenshots/12-windows-startup-recovery.webp)
 
 *Figure 12: Windows automatic recovery reported that the device could not be repaired and referenced SrtTrail.txt. Cropped from the original photograph.*
 
 **Status:** Windows recovery remains unresolved, but Proxmox installer USB boot passed. Proxmox installation completed and local console boot observed.
-
-## Lessons learned
-
-I learned the difference between CPU virtualization (VT-x) and device virtualization (VT-d), as well as how firmware settings affect remote startup, storage compatibility and boot security. These settings provide a foundation for virtualization but do not replace network segmentation or host security controls.

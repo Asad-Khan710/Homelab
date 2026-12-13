@@ -17,17 +17,9 @@ Separate routine web administration, read-only auditing and unrestricted host ma
 
 PAM means Pluggable Authentication Modules. Native PVE identities do not themselves create Linux shell accounts. LDAP, Active Directory and OpenID Connect were deferred because dedicated identity infrastructure is not currently deployed.
 
-![Initial account state](screenshots/37-initial-users.webp)
-
-*Initial account state.*
-
 ## Group and role configuration
 
 Created homelab-admins and homelab-auditors via Datacenter > Permissions > Groups. Created enabled native PVE accounts in Users and assigned each to its corresponding group.
-
-![Administrative and auditing groups](screenshots/38-security-groups.webp)
-
-*Administrative and auditing groups.*
 
 The administrator ACL initially used PVEVMAdmin, which is focused on guest management. It was corrected to PVEAdmin for broader infrastructure management without assigning the unrestricted Administrator role. The corrected administrator ACL was visible at path / with propagation enabled.
 
@@ -72,10 +64,6 @@ HTTP 403 indicates forbidden access. The operation was denied by server-side aut
 
 The Two Factor page offered TOTP, WebAuthn, Recovery Keys and Yubico OTP. TOTP (Time-Based One-Time Password) was selected first because it works offline with a compatible authenticator and does not depend on a trusted WebAuthn origin. Time synchronization was verified separately.
 
-![Available MFA methods](screenshots/44-mfa-methods.webp)
-
-*Available MFA methods.*
-
 Enrolled TOTP through Datacenter > Permissions > Two Factor > Add > TOTP for each account, using an authenticator app and verification code. Login testing for all three accounts was reported successful. The completed enrollment page shows three enabled TOTP entries and two enabled recovery entries.
 
 | Account | TOTP | Recovery keys | WebAuthn |
@@ -94,11 +82,7 @@ Recovery keys are single-use emergency factors. The user elected to keep recover
 
 Preferred future login method is password plus WebAuthn (Windows Hello if supported), with TOTP as an alternative second factor and recovery keys for emergency access on the privileged accounts. WebAuthn is origin-bound and provides phishing resistance. Local hostname resolution and trusted HTTPS were subsequently established. WebAuthn configuration was attempted, but enrollment did not complete and was deferred. See [Management TLS and WebAuthn](Management-TLS-and-WebAuthn.md). Yubico OTP is not required for the current setup. Do not enforce realm-wide MFA or remove working fallback factors prematurely.
 
-Proxmox web MFA does not itself secure Linux SSH or console authentication, so SSH and firewall controls remain separate tasks.
-
-## Screenshot notes
-
-Nine redacted screenshots uploaded and indexed. Personal usernames and enrollment timestamps are omitted where visible.
+Proxmox web MFA does not secure Linux SSH or console authentication. See [SSH Hardening](SSH-Hardening.md) and [Host Firewall](Host-Firewall.md) for those separate controls.
 
 ## References
 

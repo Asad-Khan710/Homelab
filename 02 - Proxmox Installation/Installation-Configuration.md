@@ -31,12 +31,6 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 | minfree | 16 GB | Keep unallocated LVM volume-group capacity for later adjustments. |
 | maxvz | Automatic | Allow the installer to use the remaining available capacity for the guest data volume. |
 
-
-
-![Available installer filesystem choices](screenshots/09-filesystem-options.webp)
-
-*Filesystem alternatives reviewed.*
-
 ### Filesystem alternatives
 
 | Option considered | Why it was not selected |
@@ -47,29 +41,11 @@ The internal Samsung 512 GB NVMe SSD was detected as `/dev/nvme0n1` (476.94 GiB)
 | Btrfs | Provides copy-on-write, checksums and snapshots, but it was deferred to a future storage-focused experiment to keep the first deployment simple. |
 | RAID0 | No disk-failure redundancy, and striping across drives is not useful for this single-drive system. |
 
-
-
 ![Selected storage allocation](screenshots/10-storage-allocation.webp)
 
 *ext4 and LVM allocation settings entered.*
 
-### Planned logical layout
-
-```mermaid
-flowchart TD
-    SSD["Samsung NVMe - 512 GB"] --> VG["LVM volume group: pve"]
-    SSD --> BOOT["Boot partitions"]
-    VG --> ROOT["root / ext4 - up to 96 GiB"]
-    VG --> DATA["data / LVM-thin - remaining capacity"]
-    VG --> SWAP["swap - 8 GiB"]
-    VG --> FREE["Unallocated VG space - 16 GiB target"]
-    ROOT --> LOCAL["local: ISOs, templates, host files"]
-    DATA --> GUEST["local-lvm: VM disks and container volumes"]
-```
-
-The guest pool is expected to be roughly 356 GiB before boot partitions, thin-pool metadata and other overhead. Actual allocations were subsequently verified: approximately 347.90 GiB thin-pool data, 96 GiB root, 8 GiB swap and 16 GiB free VG space. See [Storage Verification](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md).
-
-LVM-thin supports snapshots and thin provisioning, but overprovisioning can exhaust the physical pool. I will monitor data and metadata utilization and store backups separately. Snapshots on the same SSD do not protect against drive failure.
+The installed layout was subsequently verified in [Storage Verification](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md), including actual capacity and the storage diagram. LVM-thin supports snapshots and thin provisioning, but neither snapshots nor local backups protect against failure of the same SSD.
 
 ## 3. Regional and administrative settings
 
@@ -81,17 +57,6 @@ LVM-thin supports snapshots and thin provisioning, but overprovisioning can exha
 | Notifications | Dedicated homelab mailbox, separate from personal email. |
 
 Time synchronization will be validated after installation to support reliable event correlation and scheduled jobs. A dedicated mailbox centralizes operational alerts. Email delivery, separate administrator identities, role-based access and multi-factor authentication will be configured and tested in the hardening phase. The initial root account is not intended for routine use after that phase.
-
-
-
-![Regional settings](screenshots/11-region-settings.webp)
-
-*Regional configuration, with location details omitted.*
-
-
-![Administrator setup](screenshots/12-administration-setup.webp)
-
-*Initial administrator setup before credentials were entered.*
 
 ## 4. Management network
 
@@ -111,12 +76,6 @@ DHCP-only addressing was not selected because a stable management endpoint is us
 ### Router-side address management
 
 Proxmox uses a manually configured static address outside the reported DHCP pool. A DHCP reservation is a router-side mapping for DHCP clients, not a requirement for a statically configured host. The router's DHCP settings confirmed that DHCP is enabled, the subnet uses a /24 prefix, and the dynamic pool contains 245 addresses with a three-day lease. The server's static management address is outside this pool. No change to the DHCP range is necessary. The lease table was reviewed because it displays connected devices and their identifiers. No reservation was required because the static address was already outside the dynamic pool. No router settings were changed, and other household device details were not collected.
-
-![Router DHCP configuration](screenshots/16-router-dhcp-configuration.webp)
-
-*DHCP pool and lease settings, with network prefix redacted.*
-
-
 
 ![Management network configuration](screenshots/13-management-network.webp)
 
@@ -156,7 +115,6 @@ The installed Proxmox system displayed the welcome banner and node login prompt,
 
 *First console boot, with management URL redacted.*
 
-
 ## 7. Management connectivity
 
 Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. Connecting the server to the router LAN restored reachability, and ICMP replies and TCP port 8006 passed. See [Management Network Troubleshooting](Network-Troubleshooting.md) for the full incident record. Subsequent browser access and Linux PAM authentication both succeeded.
@@ -165,11 +123,7 @@ Initial ICMP and TCP tests failed because the Ethernet cable was disconnected. C
 
 I accessed the HTTPS management endpoint from my laptop and signed in using the initial root account with Linux PAM authentication. The dashboard showed Proxmox VE 9.3.1, an online node and both local and local-lvm storage. At the time of capture, CPU usage was 0.2%, memory usage 11.4%, local storage usage 4.5% and local-lvm usage 0%. These are point-in-time observations, not performance benchmarks.
 
-The browser displayed an untrusted certificate indication. Certificate trust and administrative access hardening remain future tasks. A failed package database update was also visible in the task history, but its cause has not yet been established.
-
-![Proxmox web login](screenshots/20-proxmox-web-login.webp)
-
-*Web management login page reached after resolving the network connectivity issue.*
+The browser displayed an untrusted certificate indication. These initial findings were later addressed in [Management TLS and WebAuthn](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md), [Access Control and MFA](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md) and [Package Repository Configuration](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md).
 
 ![First authenticated Proxmox dashboard](screenshots/21-proxmox-first-dashboard.webp)
 
@@ -179,21 +133,7 @@ The browser displayed an untrusted certificate indication. Certificate trust and
 
 The Datacenter Summary confirmed one standalone online node with eight logical CPUs, 15.40 GiB host-visible memory and 441.83 GiB aggregate configured storage. No virtual machines or containers have been created. The exact CPU model, physical core count, kernel version and individual LVM allocations will be checked from the node Summary and shell during the next phase.
 
-See [Phase 1 Checkpoint](Phase-1-Checkpoint.md) for the baseline, open issues and safe shutdown procedure.
-
-## 10. Post-installation validation plan
-
-- Verify the system boots from the NVMe SSD with the USB removed.
-- Verify remote HTTPS access and authentication - passed.
-- Verify hostname, interface, gateway, DNS and time synchronization.
-- Check actual storage allocation, RAM and CPU availability - initial verification passed.
-- Review update repositories and apply security updates.
-- Configure administrator access, firewall policies, notifications and network isolation.
-- Validate backup and recovery separately.
-
-## Lessons learned and interview talking points
-
-I chose storage settings based on the available hardware and planned workloads rather than selecting the most feature-rich filesystem. I verified UEFI installation media without disabling Secure Boot, chose a predictable management address and separated the administrator mailbox from personal email. I also distinguished a selected installer configuration from a running, validated deployment.
+See [Phase 1 Checkpoint](Phase-1-Checkpoint.md) for the installation handoff and [Storage Verification](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md) for actual allocations.
 
 ## References
 

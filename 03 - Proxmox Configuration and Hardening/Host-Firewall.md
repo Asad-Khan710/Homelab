@@ -18,10 +18,6 @@ Proxmox has Datacenter, node and guest firewall scopes. Datacenter activation is
 | Output Policy | ACCEPT | ACCEPT |
 | Forward Policy | ACCEPT | ACCEPT |
 
-![Initial Datacenter settings with global firewall disabled](screenshots/63-datacenter-firewall-before.webp)
-
-*Initial Datacenter settings with global firewall disabled.*
-
 ACCEPT permits matching traffic, DROP silently discards it, and REJECT returns a rejection response. The incoming default DROP policy applies to unmatched traffic, subject to the built-in exceptions. Forward Policy is not proof of guest isolation and forwarding rules require the appropriate firewall backend.
 
 | Node setting | Before | After |
@@ -37,10 +33,6 @@ ACCEPT permits matching traffic, DROP silently discards it, and REJECT returns a
 | tcp_flags_log_level, smurf_log_level | nolog | nolog |
 | nftables | No | No |
 
-![Initial node settings with incoming logging disabled](screenshots/64-node-firewall-before.webp)
-
-*Initial node settings with incoming logging disabled.*
-
 The SMURFS filter addresses certain broadcast-based attacks. NDP supports IPv6 Neighbor Discovery. Connection tracking maintains network flow state, with its maximum size and established TCP timeout left at defaults. The TCP flags filter provides additional checks of flag combinations. ebtables relates to Ethernet frame filtering in the legacy backend. We retained the current backend rather than changing unrelated components.
 
 ## 2. Management subnet and DHCP
@@ -52,10 +44,6 @@ pve-firewall localnet
 ```
 
 This read-only command reports the node hostname, management address and detected local network. The reported /24 network matched the existing household LAN. The workstation still held its previous DHCP address. A three-day DHCP lease does not guarantee an address change every three days. The client normally attempts renewal before expiry, but the assigned address may change.
-
-![Detected local management network, addresses redacted](screenshots/65-local-network-detection.webp)
-
-*Detected local management network, addresses redacted.*
 
 The built-in management exceptions allow local management connections under the existing configuration. No static laptop address, router reservation or router changes were made. Allowing the local subnet for now avoids locking out the workstation when DHCP changes its address, but other reachable household devices can still attempt management authentication. A dedicated management network and narrower source restrictions are planned. IP allowlisting alone does not prove device identity.
 
@@ -87,10 +75,6 @@ pve-firewall status
 ```
 
 Observed output: Status: enabled/running. The service is active, but this alone does not prove a particular rule works.
-
-![Firewall service status confirms enabled and running](screenshots/66-firewall-enabled-running.webp)
-
-*Firewall service status confirms enabled and running.*
 
 ## 4. Validate permitted management connections
 
@@ -159,11 +143,7 @@ The private IPv4 address alone does not verify external isolation. A subsequent 
 
 If a firewall change interrupts remote management, use the physical console to inspect or disable the offending rule or global firewall activation. The emergency command pve-firewall stop can stop the legacy firewall, but it is not a permanent configuration fix and removes protection while stopped. Restore a safe configuration and retest before relying on remote access. Recovery was not needed during this test.
 
-Firewall enforcement and logging passed. Infrastructure notifications, centralized log collection, intrusion detection and isolated networks remain future work. A firewall log is not a SIEM alert, and a blocked connection alone does not establish malicious activity.
-
-## Screenshot notes
-
-Nine captures are embedded beside their relevant configuration steps and verification results. Network identifiers were intended to be masked in the public copies. See the [screenshot index](screenshots/README.md) for the full inventory.
+Firewall enforcement and logging passed. [Infrastructure notifications](Infrastructure-Notifications.md) were subsequently configured. Centralized log collection, intrusion detection and isolated networks remain planned. A firewall log is not a SIEM alert, and a blocked connection alone does not establish malicious activity.
 
 ## References
 

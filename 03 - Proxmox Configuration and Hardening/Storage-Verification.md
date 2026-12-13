@@ -77,10 +77,6 @@ vgs
 
 **Alternative:** `vgdisplay` provides a detailed volume group report. It was not executed.
 
-![Volume group capacity](screenshots/04-vgs.webp)
-
-*Output of `vgs`, confirming 16 GiB unallocated.*
-
 ## 3. Logical volumes and thin provisioning
 
 ```bash
@@ -130,19 +126,12 @@ pvesm status
 **Impact:** Read-only.  
 **Reason:** Linux and LVM device existence alone do not establish that Proxmox recognizes the storage.
 
-| Name | Type | Status | Total (KiB) | Used (KiB) | Available (KiB) | Usage |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| local | dir | active | 98497780 | 4425060 | 89023172 | 4.49% |
-| local-lvm | lvmthin | active | 364797952 | 0 | 364797952 | 0.00% |
-
-Name is the storage identifier, Type is the backend, and Status indicates availability. Total, Used and Available are reported in KiB, and the final column shows utilization.
-
 | Storage | Total | Used | Available |
 | --- | ---: | ---: | ---: |
 | local | 93.93 GiB | 4.22 GiB | 84.90 GiB |
 | local-lvm | 347.90 GiB | 0 GiB | 347.90 GiB |
 
-Conversion: KiB divided by 1,048,576 equals GiB. The directory filesystem's available space is less than total minus used because filesystem accounting can reserve space or exclude it from ordinary availability, but the exact cause has not been separately checked. The 96 GiB root LV and 93.93 GiB reported filesystem capacity describe different layers.
+Both pools reported active. KiB values are converted to GiB by dividing by 1,048,576. The directory filesystem's available space is less than total minus used because filesystem accounting can reserve space or exclude it from ordinary availability, but the exact cause has not been separately checked. The 96 GiB root LV and 93.93 GiB reported filesystem capacity describe different layers.
 
 **Result:** Both storage pools are active. Directory storage is intended for ISO images, templates and backup files, while LVM-thin is intended for guest disks. Exact enabled content types will be verified separately. The same physical SSD backs both pools, so neither pool provides physical redundancy.
 
@@ -169,7 +158,7 @@ flowchart TD
     META --> THIN
 ```
 
-Diagram omits internal metadata spare and other overhead, with values are rounded.
+The diagram omits internal metadata spare and other overhead. Values are rounded.
 
 ## Configuration decisions and validation
 
@@ -177,10 +166,6 @@ Diagram omits internal metadata spare and other overhead, with values are rounde
 - Reserved VG space matches the installation target. No resizing is necessary at this stage.
 - Thin provisioning allocates data blocks as needed and supports snapshots, but overprovisioning can exhaust the pool. Monitor both data and metadata utilization.
 - A snapshot or backup on the same SSD is not protection against drive failure. Separate backup storage and restore testing are future tasks.
-
-## Screenshot notes
-
-See [System Baseline](System-Baseline.md) for CPU verification.
 
 ## References
 
