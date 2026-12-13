@@ -295,8 +295,18 @@ A chronological record of the work I have completed while building my cybersecur
 
 **Documentation:** [Infrastructure Notifications](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
 
+## December 12, 2026 - Final host security review
+
+- Refreshed package indexes and upgraded libunbound8 from 1.26.2-0+deb13u1 to 1.26.3-0+deb13u1. No remaining updates were listed in the later check.
+- Verified running kernel, zero failed units, Secure Boot, GDS mitigation and synchronized time.
+- Verified effective SSH key-only settings and active firewall status. Reviewed listening services and tested TCP 111 and 3128 from the laptop.
+- TCP 111 was unreachable and TCP 3128 was reachable. UDP and external exposure remain unverified. TOTP login worked for all three accounts as reported.
+- Checked host backup prerequisites, but deferred archive creation and transfer at the operator's request. No backup was created.
+
+**Documentation:** [Final Host Security Review](03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md)
+
 ## Current status
 
-Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. Read-only router and IPv6 assessment completed. Independent external reachability verification and narrower management restrictions remain pending. Gmail SMTP test delivery verified and notification matcher saved. Actual event-based delivery remains pending.
+Proxmox is installed. Static address exclusion and management network connectivity have been verified. Remote web authentication has succeeded. Node Summary, CPU and storage verification are complete. Initial network checks are complete. Repository authorization errors resolved and package index refresh passed. System upgrades and reboot validation passed. GDS mitigation validated. Time synchronization verified. Group-based access control and TOTP implemented, trusted HTTPS was verified, WebAuthn was deferred, and SSH key-only access and password rejection were verified. Host firewall is enabled with default incoming DROP enforcement and logging verified. Read-only router and IPv6 assessment completed. Independent external reachability verification and narrower management restrictions remain pending. Gmail SMTP test delivery verified and notification matcher saved. Actual event-based delivery remains pending. Initial host security review complete. Host configuration backup deferred and not performed. Network architecture and isolation is next.
 
 Future work will be added chronologically as it is completed, including configuration, validation results, errors and their resolutions, and links to supporting evidence.

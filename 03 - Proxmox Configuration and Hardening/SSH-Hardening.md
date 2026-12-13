@@ -161,3 +161,7 @@ Six screenshot files are present in the repository. Separate configuration-valid
 - [OpenSSH sshd_config manual](https://man.openbsd.org/sshd_config)
 - [OpenSSH ssh-keygen manual](https://man.openbsd.org/ssh-keygen)
 - [OpenSSH ssh manual](https://man.openbsd.org/ssh)
+
+## Subsequent effective configuration check
+
+The December 12 [final host security review](Final-Host-Security-Review.md) confirmed SSH active, PermitRootLogin without-password, PubkeyAuthentication yes, PasswordAuthentication no and KbdInteractiveAuthentication no. This supplies later effective configuration evidence, but does not establish that the original syntax-check and reload commands were captured.

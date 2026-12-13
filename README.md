@@ -30,7 +30,7 @@ flowchart TD
     F -.-> W["Project workloads - planned"]
 ```
 
-The management connection has been verified. The firewall, isolated lab networks and workloads are planned, not yet deployed.
+The management connection has been verified. The host firewall is active. The separate lab firewall, isolated networks and workloads are planned, not yet deployed.
 
 ## Infrastructure roadmap
 
@@ -38,10 +38,10 @@ The management connection has been verified. The firewall, isolated lab networks
 | --- | --- |
 | Hardware selection, diagnostics and BIOS configuration | Complete |
 | Proxmox installation and remote access | Complete |
-| Host verification, updates and security hardening | In progress |
-| Network architecture and isolation | Planned |
+| Host verification, updates and security hardening | Initial review complete, deferred items recorded |
+| Network architecture and isolation | Next |
 | Infrastructure monitoring and dashboard customization | Planned |
-| Backup, recovery and ongoing maintenance | Planned |
+| Backup, recovery and ongoing maintenance | Host backup deferred, recovery testing planned |
 | Additional nodes and clustering | Planned |
 
 ## Documentation
@@ -68,6 +68,7 @@ Follow the numbered folders in order: [01 - Hardware and Planning](01%20-%20Hard
 - [Host Firewall Configuration and Testing](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
 - [Router Exposure Assessment](03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
 - [Infrastructure Notifications](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
+- [Final Host Security Review](03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md)
 
 ## Project portfolio
 
@@ -84,13 +85,13 @@ Each project will have its own repository containing objectives, deployment deta
 
 The shared platform configuration and maintenance stay here, while project-specific work belongs in the corresponding project repository.
 
-## Latest milestone - Phase 1 complete
+## Latest milestone - Initial host hardening complete
 
 Proxmox was installed on the dedicated SSD after verifying the ISO checksum and booting the installer in UEFI mode. The management address was configured outside the router's DHCP pool. An initial connectivity failure was resolved by connecting Ethernet, followed by successful ICMP, TCP port 8006 and authenticated web access tests.
 
 The initial dashboard recorded one online node, 15.40 GiB of host-visible memory, 441.83 GiB of aggregate configured storage and no virtual machines or containers.
 
-Phase 2 is underway: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting, but TOTP remains operational. Dedicated passphrase-protected Ed25519 SSH access established, and fresh key-only login and password-only rejection was verified. Host firewall enabled with incoming DROP and informational logging. TCP 8006 and 22 remained reachable, while TCP 9999 was dropped and recorded. Read-only router and IPv6 review found no visible manual forwarding rules, DMZ disabled, UPnP enabled and only a link-local IPv6 address on the management bridge. External reachability and dedicated management isolation remain unverified. Authenticated Gmail SMTP test delivery succeeded and the default matcher was updated to route supported events to Gmail. Real backup event delivery remains to be tested. Next: final host review and isolated lab networking.
+Host verification and hardening: CPU topology and storage configuration verified. Initial networking verification also passed. The enterprise repository authorization errors have been resolved and package index refresh now passes. System updates completed and the host rebooted into kernel 7.0.14-33-pve with Secure Boot enabled. Gather Data Sampling (CVE-2022-40982) was subsequently mitigated through a targeted kernel boot parameter, preserving AVX/AVX2 and Secure Boot. Chrony time synchronization verified. Group-based RBAC configured, an unauthorized account-deletion attempt denied with HTTP 403, and TOTP login tested on all three accounts. Recovery keys enrolled for root and the named administrator. Local hostname resolution and trusted HTTPS verified. WebAuthn enrollment deferred after client-side troubleshooting, but TOTP remains operational. Dedicated passphrase-protected Ed25519 SSH access established, and fresh key-only login and password-only rejection was verified. Host firewall enabled with incoming DROP and informational logging. TCP 8006 and 22 remained reachable, while TCP 9999 was dropped and recorded. Read-only router and IPv6 review found no visible manual forwarding rules, DMZ disabled, UPnP enabled and only a link-local IPv6 address on the management bridge. External reachability and dedicated management isolation remain unverified. Authenticated Gmail SMTP test delivery succeeded and the default matcher was updated to route supported events to Gmail. Real backup event delivery remains to be tested. Final host review passed, including a new libunbound8 security update, effective SSH settings, firewall status and TCP service checks. Host configuration backup was deferred by choice and is not complete. Next: network architecture and isolation.
 
 ## Documentation principles
 
