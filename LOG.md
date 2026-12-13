@@ -291,7 +291,7 @@ A chronological record of the work I have completed while building my cybersecur
 - Received the SMTP target test message in the Gmail inbox.
 - Modified default-matcher to select gmail-alerts rather than mail-to-root. Retained Always match, kept the matcher enabled and updated its comment.
 - Verified the saved notification configuration. Real infrastructure event delivery remains pending until a guest backup can be tested.
-- Selected five useful notification screenshots for upload. The router review is documented in text without redundant images.
+- Uploaded and embedded five selected notification screenshots alongside the relevant steps. The router review is documented in text without redundant images.
 
 **Documentation:** [Infrastructure Notifications](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
 

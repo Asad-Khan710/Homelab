@@ -73,3 +73,8 @@
 | [69-firewall-drop-log.webp](69-firewall-drop-log.webp) | Five matching firewall DROP log entries for the test connection |
 | [70-node-firewall-after.webp](70-node-firewall-after.webp) | Node firewall options after enabling informational incoming logging |
 | [71-datacenter-firewall-after.webp](71-datacenter-firewall-after.webp) | Datacenter firewall enabled with default DROP input and ACCEPT output |
+| [72-notification-baseline.webp](72-notification-baseline.webp) | Initial built-in Sendmail target and default notification matcher |
+| [73-gmail-smtp-configuration.webp](73-gmail-smtp-configuration.webp) | Authenticated Gmail SMTP configuration with private fields redacted |
+| [74-smtp-test-email.webp](74-smtp-test-email.webp) | SMTP test notification successfully received in Gmail |
+| [75-matcher-targets.webp](75-matcher-targets.webp) | Gmail SMTP selected as the notification matcher target |
+| [76-notification-final.webp](76-notification-final.webp) | Final saved SMTP target and modified default matcher |

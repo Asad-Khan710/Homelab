@@ -9,6 +9,10 @@ The goal is to receive infrastructure notifications without manually checking th
 
 In Datacenter > Notifications, the built-in enabled mail-to-root target used Sendmail and the enabled default-matcher routed notifications to it. I selected mail-to-root, clicked Test and checked the configured root account email. The message was not received even though the email address was confirmed in Proxmox.
 
+![Initial built-in Sendmail target and default notification matcher](screenshots/72-notification-baseline.webp)
+
+*Initial built-in Sendmail target and default notification matcher.*
+
 Sendmail relies on the local mail transfer agent, typically Postfix. An address alone does not establish working mail delivery. The exact reason for the missing test email was not diagnosed, so no specific mail server or network failure is claimed.
 
 ## 2. Select authenticated SMTP
@@ -41,9 +45,17 @@ In Datacenter > Notifications, select Add > SMTP and enter the following setting
 
 Click Add to save the endpoint. Outbound SMTP uses the existing outbound connectivity and no inbound port forwarding was added. TLS protects the connection to the SMTP provider, not necessarily the message end to end.
 
+![Authenticated Gmail SMTP configuration with private fields redacted](screenshots/73-gmail-smtp-configuration.webp)
+
+*Authenticated Gmail SMTP configuration with private fields redacted.*
+
 ## 4. Test SMTP delivery
 
 Select gmail-alerts under Notification Targets and click Test. The Gmail inbox received the subject Test notification with the message identifying the gmail-alerts target. This establishes successful test delivery, not just a successful submission reported by the application.
+
+![SMTP test notification successfully received in Gmail](screenshots/74-smtp-test-email.webp)
+
+*SMTP test notification successfully received in Gmail.*
 
 The original Sendmail endpoint was retained rather than deleted. Its earlier delivery issue remains undiagnosed.
 
@@ -56,7 +68,15 @@ Select default-matcher under Notification Matchers and click Modify.
 - Targets to Notify: select gmail-alerts and deselect mail-to-root.
 - Click OK and verify the final Notifications page shows the enabled custom SMTP target and the enabled built-in modified matcher.
 
+![Gmail SMTP selected as the notification matcher target](screenshots/75-matcher-targets.webp)
+
+*Gmail SMTP selected as the notification matcher target.*
+
 Always match routes every notification event processed by this matcher regardless of severity. It does not turn every system log entry into an alert. The previous target stays available but is no longer selected by this matcher.
+
+![Final saved SMTP target and modified default matcher](screenshots/76-notification-final.webp)
+
+*Final saved SMTP target and modified default matcher.*
 
 ```mermaid
 flowchart LR
@@ -88,7 +108,7 @@ Future infrastructure monitoring can include Uptime Kuma for availability checks
 
 ## Screenshot notes
 
-Five selected captures are prepared for upload, covering the initial notification settings, SMTP configuration, received test email, matcher target selection and saved configuration. The account address and credential field are covered in the public copies. Additional screenshots that repeat the written instructions are omitted. The selected images will be embedded next to the relevant steps after upload.
+Five selected captures are embedded beside the relevant steps. The account address and credential field were redacted in the prepared public copies. Redundant captures are omitted. See the [screenshot index](screenshots/README.md) for the inventory.
 
 ## References
 
