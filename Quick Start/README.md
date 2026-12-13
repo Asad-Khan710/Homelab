@@ -2,7 +2,7 @@
 
 A practical setup guide based on my standalone Proxmox VE 9.3.1 homelab. Follow sections 1-5 for a working host, then choose the relevant security and management improvements in section 6.
 
-For screenshots, command explanations, alternatives and troubleshooting, see the [detailed documentation](03%20-%20Proxmox%20Configuration%20and%20Hardening/) or [main README](README.md). Settings below are examples, not universal requirements. Expand the screenshot sections to see the relevant fields highlighted in red.
+For screenshots, command explanations, alternatives and troubleshooting, see the [detailed documentation](../03%20-%20Proxmox%20Configuration%20and%20Hardening/) or [main README](../README.md). Settings below are examples, not universal requirements. Expand the screenshot sections to see the relevant fields highlighted in red.
 
 ## 1. Prepare hardware and BIOS
 
@@ -23,7 +23,7 @@ For screenshots, command explanations, alternatives and troubleshooting, see the
 
 Do not change storage modes on an existing OS without understanding driver and boot implications.
 
-[Detailed BIOS settings and screenshots](01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md)
+[Detailed BIOS settings and screenshots](../01%20-%20Hardware%20and%20Planning/BIOS-Configuration.md)
 
 ## 2. Create the installer
 
@@ -39,13 +39,13 @@ Get-FileHash "C:\path\to\proxmox-ve.iso" -Algorithm SHA256
    <details>
    <summary>Rufus - USB device and ISO selection</summary>
 
-   ![Rufus - USB device and ISO selection](quick-start-images/01-rufus-selection.webp)
+   ![Rufus - USB device and ISO selection](screenshots/01-rufus-selection.webp)
 
    </details>
 
 4. Restart the server, open the one-time boot menu (F12 on the Dell), select the UEFI USB and choose Install Proxmox VE (Graphical).
 
-[Installer media instructions](02%20-%20Proxmox%20Installation/Installation-Media.md)
+[Installer media instructions](../02%20-%20Proxmox%20Installation/Installation-Media.md)
 
 ## 3. Install Proxmox
 
@@ -55,7 +55,7 @@ Get-FileHash "C:\path\to\proxmox-ve.iso" -Algorithm SHA256
    <details>
    <summary>Installer - storage allocation options</summary>
 
-   ![Installer - storage allocation options](quick-start-images/02-storage-options.webp)
+   ![Installer - storage allocation options](screenshots/02-storage-options.webp)
 
    </details>
 
@@ -65,7 +65,7 @@ Get-FileHash "C:\path\to\proxmox-ve.iso" -Algorithm SHA256
    <details>
    <summary>Installer - management network fields (private values redacted)</summary>
 
-   ![Installer - management network fields (private values redacted)](quick-start-images/03-management-network.webp)
+   ![Installer - management network fields (private values redacted)](screenshots/03-management-network.webp)
 
    </details>
 
@@ -85,7 +85,7 @@ For reference, my 512 GB single-SSD build used ext4, 8 GiB swap, 96 GiB maxroot,
 
 5. Review the summary carefully, install, remove the installer USB when finished and boot from the internal disk.
 
-[Full installation configuration](02%20-%20Proxmox%20Installation/Installation-Configuration.md)
+[Full installation configuration](../02%20-%20Proxmox%20Installation/Installation-Configuration.md)
 
 ## 4. Access and verify the host
 
@@ -114,7 +114,7 @@ systemctl --failed
 
 These check the installed version, CPU, storage, addresses, routes, clock and failed services. Confirm both local and local-lvm are active if using the same storage layout.
 
-[System baseline](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) | [Storage](03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md) | [Networking](03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md) | [Connectivity troubleshooting](02%20-%20Proxmox%20Installation/Network-Troubleshooting.md)
+[System baseline](../03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Baseline.md) | [Storage](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Storage-Verification.md) | [Networking](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md) | [Connectivity troubleshooting](../02%20-%20Proxmox%20Installation/Network-Troubleshooting.md)
 
 ## 5. Configure repositories and update
 
@@ -127,7 +127,7 @@ On a non-subscribed standalone lab without Ceph:
    <details>
    <summary>Proxmox - repository configuration</summary>
 
-   ![Proxmox - repository configuration](quick-start-images/04-repositories.webp)
+   ![Proxmox - repository configuration](screenshots/04-repositories.webp)
 
    </details>
 
@@ -150,7 +150,7 @@ systemctl --failed
 apt list --upgradable
 ```
 
-[Repository setup](03%20-%20Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md) | [System updates](03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
+[Repository setup](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Package-Repository-Configuration.md) | [System updates](../03%20-%20Proxmox%20Configuration%20and%20Hardening/System-Updates.md)
 
 ## 6. Optional configuration and recommended security hardening
 
@@ -167,7 +167,7 @@ grep . /sys/devices/system/cpu/vulnerabilities/*
 
 Accurate time supports logs and TOTP. Review CPU-specific findings before applying any mitigation. Do not blindly copy boot parameters from another machine.
 
-[Time synchronization](03%20-%20Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md) | [GDS remediation for my Intel host](03%20-%20Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
+[Time synchronization](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Time-Synchronization.md) | [GDS remediation for my Intel host](../03%20-%20Proxmox%20Configuration%20and%20Hardening/CPU-Vulnerability-Remediation.md)
 
 ### 6.2 Separate accounts and enable MFA
 
@@ -176,7 +176,7 @@ Accurate time supports logs and TOTP. Review CPU-specific findings before applyi
 - Datacenter > Permissions > Two Factor: enroll TOTP, save privileged recovery keys securely and test each login in a separate session.
 - Keep root for host maintenance and recovery. Test authorization using disposable resources, not your working administrator account.
 
-[RBAC and MFA procedure](03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+[RBAC and MFA procedure](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
 
 ### 6.3 Establish trusted HTTPS
 
@@ -191,7 +191,7 @@ openssl x509 -in /etc/pve/pve-root-ca.pem -noout -fingerprint -sha256
 - Obtain only the public CA certificate, verify its fingerprint independently and import it into the trusted root store on your management computer. Visit the matching hostname over HTTPS.
 - Do not export private CA keys or disable certificate validation globally. WebAuthn can be added later with a compatible authenticator.
 
-[Windows certificate import, TLS verification and WebAuthn troubleshooting](03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+[Windows certificate import, TLS verification and WebAuthn troubleshooting](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
 
 ### 6.4 Secure SSH
 
@@ -229,7 +229,7 @@ sshd -T | grep -E '^(permitrootlogin|pubkeyauthentication|passwordauthentication
 
 Only if correct, run `systemctl reload ssh`. Test fresh key-only access and password-only rejection before closing the existing session.
 
-[Full SSH setup, test commands and recovery](03%20-%20Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
+[Full SSH setup, test commands and recovery](../03%20-%20Proxmox%20Configuration%20and%20Hardening/SSH-Hardening.md)
 
 ### 6.5 Enable and verify the host firewall
 
@@ -242,7 +242,7 @@ For the legacy firewall backend used in this lab:
    <details>
    <summary>Node firewall - enable and incoming logging</summary>
 
-   ![Node firewall - enable and incoming logging](quick-start-images/05-node-firewall.webp)
+   ![Node firewall - enable and incoming logging](screenshots/05-node-firewall.webp)
 
    </details>
 
@@ -251,7 +251,7 @@ For the legacy firewall backend used in this lab:
    <details>
    <summary>Datacenter firewall - activation and default policies</summary>
 
-   ![Datacenter firewall - activation and default policies](quick-start-images/06-datacenter-firewall.webp)
+   ![Datacenter firewall - activation and default policies](screenshots/06-datacenter-firewall.webp)
 
    </details>
 
@@ -269,7 +269,7 @@ Test-NetConnection <management-IP> -Port 9999
 
 The approved ports should be reachable if enabled and permitted. The unapproved test port should fail. Confirm a corresponding DROP entry in Node > Firewall > Log, since connection failure alone is not proof of filtering.
 
-[Firewall configuration, log analysis and recovery](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
+[Firewall configuration, log analysis and recovery](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md)
 
 ### 6.6 Review router exposure
 
@@ -282,7 +282,7 @@ ip -6 route
 
 A link-local fe80 address is not publicly routable. The absence of visible forwarding rules is not proof of external isolation.
 
-[Router assessment](03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
+[Router assessment](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
 
 ### 6.7 Configure email notifications
 
@@ -301,7 +301,7 @@ Datacenter > Notifications > Add > SMTP. For an eligible Gmail account with 2-St
 <details>
 <summary>Gmail SMTP configuration (private fields redacted)</summary>
 
-![Gmail SMTP configuration (private fields redacted)](quick-start-images/07-gmail-smtp.webp)
+![Gmail SMTP configuration (private fields redacted)](screenshots/07-gmail-smtp.webp)
 
 </details>
 
@@ -311,20 +311,20 @@ Save, select the endpoint and click Test. Confirm the message arrives. Modify de
 <details>
 <summary>Notification matcher - select Gmail SMTP target</summary>
 
-![Notification matcher - select Gmail SMTP target](quick-start-images/08-notification-matcher.webp)
+![Notification matcher - select Gmail SMTP target](screenshots/08-notification-matcher.webp)
 
 </details>
 
 
-[Notification setup and screenshots](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
+[Notification setup and screenshots](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
 
 ## 7. Before deploying important workloads
 
-- Review the [final host security checks](03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md).
+- Review the [final host security checks](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md).
 - Create an encrypted, off-host configuration backup and test recovery. My initial host backup was deferred and is not complete.
 - Design and test isolated networks before deploying vulnerable guests.
 - Keep Proxmox updated and monitor storage usage.
 
 This guide ends at the standalone host setup. Virtual networking, pfSense, guest deployment and security projects are separate phases.
 
-[Back to repository overview](README.md)
+[Back to repository overview](../README.md)

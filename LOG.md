@@ -54,4 +54,4 @@ Default Sendmail test email did not arrive. Configured Gmail SMTP over TLS and r
 
 ## Next
 
-Start network architecture and isolation. Host backup, WebAuthn, actual event notification testing and independent external reachability verification remain outstanding. See the final review for limitations.
+Start network architecture and isolation. Host backup, WebAuthn, actual event notification testing and independent external reachability verification remain outstanding. See the final review for limitations and [Notes](Notes.md) for the running checklist.

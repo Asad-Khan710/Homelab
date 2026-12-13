@@ -2,7 +2,7 @@
 
 A dedicated Proxmox infrastructure lab for hands-on enterprise IT, networking and cybersecurity. This repository covers the shared platform, while individual projects will have their own repositories.
 
-**New to Proxmox?** Start with the [Quick Start Guide](QUICK-START.md) for the essential setup steps and optional hardening. The numbered folders contain the detailed build notes.
+**New to Proxmox?** Start with the [Quick Start Guide](Quick%20Start/README.md) for the essential setup steps and optional hardening. The numbered folders contain the detailed build notes.
 
 ## Current infrastructure
 
@@ -39,7 +39,7 @@ Initial host hardening and verification are complete. Key results:
 
 ## Documentation
 
-Read the numbered folders in order or use the [activity log](LOG.md) for a concise timeline.
+Read the numbered folders in order or use the [activity log](LOG.md) for a concise timeline. See [Notes](Notes.md) for deferred tasks, future plans and maintenance reminders.
 
 ### [01 - Hardware and Planning](01%20-%20Hardware%20and%20Planning/)
 
