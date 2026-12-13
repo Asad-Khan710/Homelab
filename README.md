@@ -39,7 +39,7 @@ Initial host hardening and verification are complete. Key results:
 
 ## Documentation
 
-Read the numbered folders in order or use the [activity log](LOG.md) for a concise timeline. See [Notes](Notes.md) for deferred tasks, future plans and maintenance reminders.
+Read the numbered folders in order or use the [activity log](Logs%20and%20Notes/LOG.md) for a concise timeline. See [Notes](Logs%20and%20Notes/Notes.md) for deferred tasks, future plans and maintenance reminders.
 
 ### [01 - Hardware and Planning](01%20-%20Hardware%20and%20Planning/)
 

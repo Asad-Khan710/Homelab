@@ -6,10 +6,10 @@ A running checklist for anything I need to return to later. Completed work belon
 
 ## 1. Deferred host configuration
 
-- [ ] **Encrypted host configuration backup - high priority.** Prerequisites passed, but no archive was created. Back up the Proxmox configuration database, relevant Linux settings and keys, encrypt the archive, copy it to independent storage, verify integrity and test restoration. Complete this before relying on important workloads. Never upload credentials or the actual archive to GitHub. [Final security review](03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md)
-- [ ] **WebAuthn / passkeys.** Enrollment was unsuccessful and Windows Hello was unavailable. Revisit with a compatible authenticator, correct HTTPS origin and RP ID. Keep working TOTP and recovery access. Do not disconnect organizational accounts or clear the TPM just to fix enrollment. [TLS and WebAuthn](03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
-- [ ] **Recovery access test.** Recovery keys exist for root and the named administrator, but recovery login has not been tested. Verify securely with a working alternate session and replace any consumed codes. Confirm SSH key recovery and physical console access. [RBAC and MFA](03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
-- [ ] **Actual infrastructure notification.** Gmail SMTP test delivery passed and the matcher was saved. After deploying a guest, run a normal backup with the appropriate notification mode and confirm the event reaches the inbox. [Notifications](03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
+- [ ] **Encrypted host configuration backup - high priority.** Prerequisites passed, but no archive was created. Back up the Proxmox configuration database, relevant Linux settings and keys, encrypt the archive, copy it to independent storage, verify integrity and test restoration. Complete this before relying on important workloads. Never upload credentials or the actual archive to GitHub. [Final security review](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Final-Host-Security-Review.md)
+- [ ] **WebAuthn / passkeys.** Enrollment was unsuccessful and Windows Hello was unavailable. Revisit with a compatible authenticator, correct HTTPS origin and RP ID. Keep working TOTP and recovery access. Do not disconnect organizational accounts or clear the TPM just to fix enrollment. [TLS and WebAuthn](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Management-TLS-and-WebAuthn.md)
+- [ ] **Recovery access test.** Recovery keys exist for root and the named administrator, but recovery login has not been tested. Verify securely with a working alternate session and replace any consumed codes. Confirm SSH key recovery and physical console access. [RBAC and MFA](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Access-Control-and-MFA.md)
+- [ ] **Actual infrastructure notification.** Gmail SMTP test delivery passed and the matcher was saved. After deploying a guest, run a normal backup with the appropriate notification mode and confirm the event reaches the inbox. [Notifications](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Infrastructure-Notifications.md)
 
 ## 2. Networking and isolation - next phase
 
@@ -22,7 +22,7 @@ A running checklist for anything I need to return to later. Completed work belon
 - [ ] Review rpcbind dependencies and UDP 111 reachability. TCP 111 was unreachable from the laptop, while TCP 3128 (SPICE) was reachable. Retain services until their dependencies and required access are understood.
 - [ ] Consider centralized internal DNS instead of relying on individual hosts-file entries when more systems are deployed.
 
-References: [Network verification](03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md) | [Host firewall](03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md) | [Router exposure](03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
+References: [Network verification](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Network-Verification.md) | [Host firewall](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Host-Firewall.md) | [Router exposure](../03%20-%20Proxmox%20Configuration%20and%20Hardening/Router-Exposure-Assessment.md)
 
 ## 3. Monitoring and future infrastructure
 
@@ -52,4 +52,4 @@ Planned projects include the network security lab, Home SOC Lab, Active Director
 
 Start **04 - Network Architecture and Isolation** with a read-only review of Node > System > Network. Do not change the household router or the existing management bridge unnecessarily. No lab guests have been deployed at this checkpoint.
 
-See the [main README](README.md) or [Quick Start Guide](Quick%20Start/README.md) for the existing setup.
+See the [main README](../README.md) or [Quick Start Guide](../Quick%20Start/README.md) for the existing setup.
